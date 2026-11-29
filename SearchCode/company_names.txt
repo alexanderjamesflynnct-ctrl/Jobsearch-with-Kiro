@@ -1,0 +1,139 @@
+# One company per line. Used with:  python ats_discovery.py --find-file company_names.txt --add
+# Lines starting with # are ignored. Add your own names anytime; companies that use Workday,
+# iCIMS or their own careers site will show as "not found" and can be ignored.
+
+# Identity, security and compliance
+Ping Identity
+SailPoint
+Tenable
+Rapid7
+Snyk
+Sonatype
+JFrog
+1Password
+Veracode
+Axonius
+Varonis
+SentinelOne
+Zscaler
+Netskope
+Tanium
+Arctic Wolf
+Coalition
+At-Bay
+Vanta
+Drata
+
+# Cloud, data and developer platforms
+GitLab
+HashiCorp
+Elastic
+Confluent
+Databricks
+Snowflake
+Fivetran
+dbt Labs
+Redis
+Couchbase
+Neo4j
+LaunchDarkly
+Harness
+CircleCI
+Fastly
+Vercel
+Netlify
+PagerDuty
+New Relic
+Dynatrace
+Sumo Logic
+Amplitude
+Mixpanel
+Postman
+Octopus Deploy
+Stack Overflow
+Smartsheet
+Asana
+Airtable
+Webflow
+Box
+Dropbox
+Zapier
+Automattic
+
+# Fintech and payments
+Betterment
+Wealthfront
+SoFi
+Affirm
+Marqeta
+Brex
+Mercury
+Carta
+Toast
+Paxos
+Chainalysis
+Flywire
+Bill.com
+Paylocity
+Paycor
+Gusto
+Rippling
+Deel
+Remote
+Blend
+nCino
+Alkami
+Q2
+Workiva
+Procore
+Avalara
+Clear
+Policygenius
+Lemonade
+
+# Insurance technology
+Guidewire
+Duck Creek
+Insurity
+Majesco
+Hippo
+Root Insurance
+Next Insurance
+Clearcover
+Vouch
+Newfront
+
+# Health technology
+Zocdoc
+Oscar Health
+Flatiron Health
+Doximity
+Veeva
+Phreesia
+Evolent
+Cohere Health
+Devoted Health
+Clover Health
+Teladoc
+Ro
+Headway
+Spring Health
+Included Health
+
+# Consumer and media (NY area)
+Vimeo
+Squarespace
+Peloton
+Compass
+Warby Parker
+Etsy
+Foursquare
+Duolingo
+Coursera
+2U
+Handshake
+Calendly
+Grammarly
+Lattice
+Culture Amp
+Instructure

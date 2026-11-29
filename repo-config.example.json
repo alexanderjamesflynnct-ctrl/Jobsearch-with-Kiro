@@ -1,0 +1,20 @@
+﻿{
+    "organization":  "ajfct",
+    "project":  "Kotoba Genshi",
+    "pat":  "<your-azure-devops-pat>",
+    "repositories":  [
+                         {
+                             "name":  "jobsearch-api",
+                             "description":  "Job Search API - .NET backend service"
+                         },
+                         {
+                             "name":  "jobsearch-ui",
+                             "description":  "Job Search UI - React frontend application"
+                         },
+                         {
+                             "name":  "jobsearch-infrastructure",
+                             "description":  "Terraform infrastructure code for AWS deployment"
+                         }
+                     ]
+}
+

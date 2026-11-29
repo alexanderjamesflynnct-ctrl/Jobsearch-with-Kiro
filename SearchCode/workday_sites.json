@@ -1,0 +1,1778 @@
+{
+  "sites": [
+    {
+      "name": "NVIDIA",
+      "host": "nvidia.wd5.myworkdayjobs.com",
+      "tenant": "nvidia",
+      "sources": [
+        "resumeadapter"
+      ],
+      "status": "not_found"
+    },
+    {
+      "name": "Salesforce",
+      "host": "salesforce.wd12.myworkdayjobs.com",
+      "tenant": "salesforce",
+      "sources": [
+        "resumeadapter",
+        "jobspipe",
+        "companies.json"
+      ],
+      "status": "alive",
+      "site": "External_Career_Site",
+      "job_count": 1548,
+      "error": null,
+      "checked_at": "2026-11-07T18:48:58+00:00"
+    },
+    {
+      "name": "Adobe",
+      "host": "adobe.wd5.myworkdayjobs.com",
+      "tenant": "adobe",
+      "sources": [
+        "resumeadapter",
+        "jobspipe",
+        "companies.json"
+      ],
+      "status": "alive",
+      "site": "external_experienced",
+      "job_count": 278,
+      "error": null,
+      "checked_at": "2026-11-07T18:48:58+00:00"
+    },
+    {
+      "name": "Dell",
+      "host": "dell.wd1.myworkdayjobs.com",
+      "tenant": "dell",
+      "sources": [
+        "resumeadapter"
+      ],
+      "status": "not_found"
+    },
+    {
+      "name": "Target",
+      "host": "target.wd5.myworkdayjobs.com",
+      "tenant": "target",
+      "sources": [
+        "resumeadapter",
+        "jobspipe"
+      ],
+      "status": "not_found"
+    },
+    {
+      "name": "Mastercard",
+      "host": "mastercard.wd1.myworkdayjobs.com",
+      "tenant": "mastercard",
+      "sources": [
+        "resumeadapter",
+        "companies.json",
+        "f500_detect"
+      ],
+      "status": "alive",
+      "site": "CorporateCareers",
+      "job_count": 941,
+      "error": null,
+      "checked_at": "2026-11-07T18:48:58+00:00",
+      "fortune_rank": 130
+    },
+    {
+      "name": "General Motors",
+      "host": "generalmotors.wd5.myworkdayjobs.com",
+      "tenant": "generalmotors",
+      "sources": [
+        "resumeadapter"
+      ],
+      "status": "not_found"
+    },
+    {
+      "name": "Workday",
+      "host": "workday.wd5.myworkdayjobs.com",
+      "tenant": "workday",
+      "sources": [
+        "resumeadapter"
+      ],
+      "status": "not_found"
+    },
+    {
+      "name": "Stripe",
+      "host": "stripe.wd1.myworkdayjobs.com",
+      "tenant": "stripe",
+      "site": "StripeCareers",
+      "sources": [
+        "jobspipe"
+      ],
+      "status": "dead",
+      "error": "HTTP 401",
+      "job_count": null,
+      "checked_at": "2026-11-07T18:48:58+00:00"
+    },
+    {
+      "name": "Disney",
+      "sources": [
+        "jobspipe"
+      ],
+      "status": "not_found"
+    },
+    {
+      "name": "AT&T",
+      "sources": [
+        "jobspipe"
+      ],
+      "status": "not_found"
+    },
+    {
+      "name": "Bank of America",
+      "sources": [
+        "jobspipe"
+      ],
+      "status": "not_found"
+    },
+    {
+      "name": "Visa",
+      "sources": [
+        "jobspipe"
+      ],
+      "status": "not_found"
+    },
+    {
+      "name": "Intuit",
+      "sources": [
+        "jobspipe"
+      ],
+      "status": "not_found"
+    },
+    {
+      "name": "Netflix",
+      "sources": [
+        "jobspipe"
+      ],
+      "status": "not_found"
+    },
+    {
+      "name": "LinkedIn",
+      "sources": [
+        "jobspipe"
+      ],
+      "status": "not_found"
+    },
+    {
+      "name": "Pinterest",
+      "sources": [
+        "jobspipe"
+      ],
+      "status": "not_found"
+    },
+    {
+      "name": "T-Mobile US",
+      "sources": [
+        "jobspipe"
+      ],
+      "status": "not_found"
+    },
+    {
+      "name": "Boeing",
+      "sources": [
+        "jobspipe"
+      ],
+      "status": "not_found"
+    },
+    {
+      "name": "Goldman Sachs",
+      "sources": [
+        "jobspipe"
+      ],
+      "status": "not_found"
+    },
+    {
+      "name": "Caterpillar",
+      "sources": [
+        "jobspipe"
+      ],
+      "status": "not_found"
+    },
+    {
+      "name": "General Electric",
+      "sources": [
+        "jobspipe"
+      ],
+      "status": "not_found"
+    },
+    {
+      "name": "Liberty Mutual",
+      "sources": [
+        "jobspipe"
+      ],
+      "status": "not_found"
+    },
+    {
+      "name": "Aon",
+      "sources": [
+        "jobspipe"
+      ],
+      "status": "not_found"
+    },
+    {
+      "name": "Royal Caribbean",
+      "sources": [
+        "jobspipe"
+      ],
+      "status": "not_found"
+    },
+    {
+      "name": "Sonos",
+      "sources": [
+        "jobspipe"
+      ],
+      "status": "not_found"
+    },
+    {
+      "name": "Lyft",
+      "sources": [
+        "jobspipe"
+      ],
+      "status": "not_found"
+    },
+    {
+      "name": "Toyota",
+      "sources": [
+        "jobspipe"
+      ],
+      "status": "not_found"
+    },
+    {
+      "name": "The New York Times",
+      "sources": [
+        "jobspipe"
+      ],
+      "status": "not_found"
+    },
+    {
+      "name": "The Washington Post",
+      "sources": [
+        "jobspipe"
+      ],
+      "status": "not_found"
+    },
+    {
+      "name": "Schroders",
+      "sources": [
+        "jobspipe"
+      ],
+      "status": "not_found"
+    },
+    {
+      "name": "Tesco",
+      "sources": [
+        "jobspipe"
+      ],
+      "status": "not_found"
+    },
+    {
+      "name": "Siemens",
+      "sources": [
+        "jobspipe"
+      ],
+      "status": "not_found"
+    },
+    {
+      "name": "McGraw-Hill",
+      "sources": [
+        "jobspipe"
+      ],
+      "status": "not_found"
+    },
+    {
+      "name": "Wells Fargo",
+      "sources": [
+        "jobspipe",
+        "companies.json"
+      ],
+      "status": "alive",
+      "host": "wf.wd1.myworkdayjobs.com",
+      "tenant": "wf",
+      "site": "WellsFargoJobs",
+      "job_count": 1648,
+      "error": null,
+      "checked_at": "2026-11-07T18:48:59+00:00"
+    },
+    {
+      "name": "Montclair State University",
+      "sources": [
+        "theirstack"
+      ],
+      "status": "not_found"
+    },
+    {
+      "name": "Guidehouse",
+      "sources": [
+        "theirstack"
+      ],
+      "status": "not_found"
+    },
+    {
+      "name": "Walmart",
+      "sources": [
+        "theirstack"
+      ],
+      "status": "not_found"
+    },
+    {
+      "name": "Sierra Space",
+      "sources": [
+        "theirstack"
+      ],
+      "status": "not_found"
+    },
+    {
+      "name": "IBM",
+      "sources": [
+        "theirstack"
+      ],
+      "status": "not_found"
+    },
+    {
+      "name": "Snap Inc.",
+      "sources": [
+        "theirstack"
+      ],
+      "status": "not_found"
+    },
+    {
+      "name": "FTI Consulting",
+      "sources": [
+        "theirstack"
+      ],
+      "status": "not_found"
+    },
+    {
+      "name": "Lineage",
+      "sources": [
+        "theirstack"
+      ],
+      "status": "not_found"
+    },
+    {
+      "name": "ERPA",
+      "sources": [
+        "theirstack"
+      ],
+      "status": "not_found"
+    },
+    {
+      "name": "Cognizant",
+      "sources": [
+        "theirstack"
+      ],
+      "status": "not_found"
+    },
+    {
+      "name": "Travelers",
+      "host": "travelers.wd5.myworkdayjobs.com",
+      "tenant": "travelers",
+      "site": "External",
+      "sources": [
+        "companies.json"
+      ],
+      "status": "alive",
+      "job_count": 412,
+      "error": null,
+      "checked_at": "2026-11-07T18:48:58+00:00"
+    },
+    {
+      "name": "Synchrony",
+      "host": "synchronyfinancial.wd5.myworkdayjobs.com",
+      "tenant": "synchronyfinancial",
+      "site": "careers",
+      "sources": [
+        "companies.json"
+      ],
+      "status": "alive",
+      "job_count": 28,
+      "error": null,
+      "checked_at": "2026-11-07T18:48:58+00:00"
+    },
+    {
+      "name": "Gartner",
+      "host": "gartner.wd5.myworkdayjobs.com",
+      "tenant": "gartner",
+      "site": "EXT",
+      "sources": [
+        "companies.json"
+      ],
+      "status": "alive",
+      "job_count": 819,
+      "error": null,
+      "checked_at": "2026-11-07T18:48:59+00:00"
+    },
+    {
+      "name": "Cigna",
+      "host": "cigna.wd5.myworkdayjobs.com",
+      "tenant": "cigna",
+      "site": "cignacareers",
+      "sources": [
+        "companies.json",
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 544,
+      "error": null,
+      "checked_at": "2026-11-07T18:48:59+00:00",
+      "fortune_rank": 14
+    },
+    {
+      "name": "CVS Health",
+      "host": "cvshealth.wd1.myworkdayjobs.com",
+      "tenant": "cvshealth",
+      "site": "CVS_Health_Careers",
+      "sources": [
+        "companies.json"
+      ],
+      "status": "alive",
+      "job_count": 19078,
+      "error": null,
+      "checked_at": "2026-11-07T18:48:59+00:00"
+    },
+    {
+      "name": "Prudential",
+      "host": "prudential.wd5.myworkdayjobs.com",
+      "tenant": "prudential",
+      "site": "Careers",
+      "sources": [
+        "companies.json"
+      ],
+      "status": "dead",
+      "error": "HTTP 422",
+      "job_count": null,
+      "checked_at": "2026-11-07T18:48:59+00:00"
+    },
+    {
+      "name": "Capital One",
+      "host": "capitalone.wd12.myworkdayjobs.com",
+      "tenant": "capitalone",
+      "site": "Capital_One",
+      "sources": [
+        "companies.json"
+      ],
+      "status": "alive",
+      "job_count": 2055,
+      "error": null,
+      "checked_at": "2026-11-07T18:48:59+00:00"
+    },
+    {
+      "name": "Vanguard",
+      "host": "vanguard.wd5.myworkdayjobs.com",
+      "tenant": "vanguard",
+      "site": "vanguard_external",
+      "sources": [
+        "companies.json"
+      ],
+      "status": "alive",
+      "job_count": 336,
+      "error": null,
+      "checked_at": "2026-11-07T18:49:00+00:00"
+    },
+    {
+      "name": "Comcast",
+      "host": "comcast.wd5.myworkdayjobs.com",
+      "tenant": "comcast",
+      "site": "Comcast_Careers",
+      "sources": [
+        "companies.json",
+        "f500_detect"
+      ],
+      "status": "alive",
+      "error": "HTTP 422",
+      "job_count": 668,
+      "checked_at": "2026-11-07T18:48:59+00:00",
+      "fortune_rank": 36
+    },
+    {
+      "name": "Pfizer",
+      "host": "pfizer.wd1.myworkdayjobs.com",
+      "tenant": "pfizer",
+      "site": "PfizerCareers",
+      "sources": [
+        "companies.json"
+      ],
+      "status": "alive",
+      "job_count": 630,
+      "error": null,
+      "checked_at": "2026-11-07T18:49:01+00:00"
+    },
+    {
+      "name": "Nasdaq",
+      "host": "nasdaq.wd1.myworkdayjobs.com",
+      "tenant": "nasdaq",
+      "site": "Global_External_Site",
+      "sources": [
+        "companies.json",
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 150,
+      "error": null,
+      "checked_at": "2026-11-07T18:49:01+00:00",
+      "fortune_rank": 443
+    },
+    {
+      "name": "Nvidia",
+      "host": "nvidia.wd5.myworkdayjobs.com",
+      "tenant": "nvidia",
+      "site": "NVIDIAExternalCareerSite",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 2000,
+      "fortune_rank": 16
+    },
+    {
+      "name": "Elevance Health",
+      "host": "elevancehealth.wd1.myworkdayjobs.com",
+      "tenant": "elevancehealth",
+      "site": "ANT",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 287,
+      "fortune_rank": 18
+    },
+    {
+      "name": "Centene",
+      "host": "centene.wd5.myworkdayjobs.com",
+      "tenant": "centene",
+      "site": "centene_external",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 393,
+      "fortune_rank": 19
+    },
+    {
+      "name": "Bank of America",
+      "host": "ghr.wd1.myworkdayjobs.com",
+      "tenant": "ghr",
+      "site": "lateral-us",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 1979,
+      "fortune_rank": 20
+    },
+    {
+      "name": "Citigroup",
+      "host": "citi.wd5.myworkdayjobs.com",
+      "tenant": "citi",
+      "site": "2",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 2000,
+      "fortune_rank": 24
+    },
+    {
+      "name": "AT&T",
+      "host": "att.wd1.myworkdayjobs.com",
+      "tenant": "att",
+      "site": "ATTGeneral",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 1140,
+      "fortune_rank": 34
+    },
+    {
+      "name": "Target",
+      "host": "target.wd5.myworkdayjobs.com",
+      "tenant": "target",
+      "site": "targetcareers",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 2000,
+      "fortune_rank": 41
+    },
+    {
+      "name": "Johnson & Johnson",
+      "host": "jj.wd5.myworkdayjobs.com",
+      "tenant": "jj",
+      "site": "JJ",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 1795,
+      "fortune_rank": 44
+    },
+    {
+      "name": "Boeing",
+      "host": "boeing.wd1.myworkdayjobs.com",
+      "tenant": "boeing",
+      "site": "EXTERNAL_CAREERS",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 789,
+      "fortune_rank": 46
+    },
+    {
+      "name": "Allstate",
+      "host": "allstate.wd5.myworkdayjobs.com",
+      "tenant": "allstate",
+      "site": "allstate_careers",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 418,
+      "fortune_rank": 62
+    },
+    {
+      "name": "Merck",
+      "host": "msd.wd5.myworkdayjobs.com",
+      "tenant": "msd",
+      "site": "SearchJobs",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 857,
+      "fortune_rank": 66
+    },
+    {
+      "name": "ConocoPhillips",
+      "host": "conocophillips.wd1.myworkdayjobs.com",
+      "tenant": "conocophillips",
+      "site": "External",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 25,
+      "fortune_rank": 71
+    },
+    {
+      "name": "Prudential Financial",
+      "host": "pru.wd5.myworkdayjobs.com",
+      "tenant": "pru",
+      "site": "Careers",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 188,
+      "fortune_rank": 74
+    },
+    {
+      "name": "Tyson Foods",
+      "host": "tysonfoods.wd5.myworkdayjobs.com",
+      "tenant": "tysonfoods",
+      "site": "TSN",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 713,
+      "fortune_rank": 83
+    },
+    {
+      "name": "Ingram Micro Holding",
+      "host": "ingrammicro.wd5.myworkdayjobs.com",
+      "tenant": "ingrammicro",
+      "site": "IngramMicro",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 373,
+      "fortune_rank": 86
+    },
+    {
+      "name": "Bristol-Myers Squibb",
+      "host": "bristolmyerssquibb.wd5.myworkdayjobs.com",
+      "tenant": "bristolmyerssquibb",
+      "site": "BMS",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 628,
+      "fortune_rank": 90
+    },
+    {
+      "name": "Coca-Cola",
+      "host": "coke.wd1.myworkdayjobs.com",
+      "tenant": "coke",
+      "site": "coca-cola-careers",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 235,
+      "fortune_rank": 91
+    },
+    {
+      "name": "Nike",
+      "host": "nike.wd1.myworkdayjobs.com",
+      "tenant": "nike",
+      "site": "nke2",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 495,
+      "fortune_rank": 92
+    },
+    {
+      "name": "Plains GP Holdings",
+      "host": "plains.wd1.myworkdayjobs.com",
+      "tenant": "plains",
+      "site": "plains",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 64,
+      "fortune_rank": 95
+    },
+    {
+      "name": "Abbott Laboratories",
+      "host": "abbott.wd5.myworkdayjobs.com",
+      "tenant": "abbott",
+      "site": "abbottcareers",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 2000,
+      "fortune_rank": 99
+    },
+    {
+      "name": "Visa",
+      "host": "visa.wd5.myworkdayjobs.com",
+      "tenant": "visa",
+      "site": "Visa",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 827,
+      "fortune_rank": 110
+    },
+    {
+      "name": "GE Vernova",
+      "host": "gevernova.wd5.myworkdayjobs.com",
+      "tenant": "gevernova",
+      "site": "Vernova_ExternalSite",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 2174,
+      "fortune_rank": 115
+    },
+    {
+      "name": "Micron Technology",
+      "host": "micron.wd1.myworkdayjobs.com",
+      "tenant": "micron",
+      "site": "External",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 2889,
+      "fortune_rank": 116
+    },
+    {
+      "name": "Amgen",
+      "host": "amgen.wd1.myworkdayjobs.com",
+      "tenant": "amgen",
+      "site": "Careers",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 1960,
+      "fortune_rank": 120
+    },
+    {
+      "name": "Oneok",
+      "host": "oneok.wd1.myworkdayjobs.com",
+      "tenant": "oneok",
+      "site": "ONEOK",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 104,
+      "fortune_rank": 128
+    },
+    {
+      "name": "Apollo Global Management",
+      "host": "athene.wd5.myworkdayjobs.com",
+      "tenant": "athene",
+      "site": "Apollo_Careers",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 56,
+      "fortune_rank": 132
+    },
+    {
+      "name": "Ferguson Enterprises",
+      "host": "ferguson.wd1.myworkdayjobs.com",
+      "tenant": "ferguson",
+      "site": "Ferguson_Experienced",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 441,
+      "fortune_rank": 136
+    },
+    {
+      "name": "Arrow Electronics",
+      "host": "arrow.wd1.myworkdayjobs.com",
+      "tenant": "arrow",
+      "site": "AC",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 564,
+      "fortune_rank": 137
+    },
+    {
+      "name": "Jabil",
+      "host": "jabil.wd5.myworkdayjobs.com",
+      "tenant": "jabil",
+      "site": "Jabil_Careers",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 2000,
+      "fortune_rank": 140
+    },
+    {
+      "name": "Gilead Sciences",
+      "host": "gilead.wd1.myworkdayjobs.com",
+      "tenant": "gilead",
+      "site": "gileadcareers",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 422,
+      "fortune_rank": 142
+    },
+    {
+      "name": "PBF Energy",
+      "host": "pbfenergy.wd1.myworkdayjobs.com",
+      "tenant": "pbfenergy",
+      "site": "PBF",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 37,
+      "fortune_rank": 143
+    },
+    {
+      "name": "Hartford Insurance Group",
+      "host": "thehartford.wd5.myworkdayjobs.com",
+      "tenant": "thehartford",
+      "site": "Careers_External",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 230,
+      "fortune_rank": 150
+    },
+    {
+      "name": "CarMax",
+      "host": "carmax.wd1.myworkdayjobs.com",
+      "tenant": "carmax",
+      "site": "External",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 1181,
+      "fortune_rank": 151
+    },
+    {
+      "name": "AIG",
+      "host": "aig.wd1.myworkdayjobs.com",
+      "tenant": "aig",
+      "site": "aig",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 409,
+      "fortune_rank": 161
+    },
+    {
+      "name": "Occidental Petroleum",
+      "host": "oxy.wd5.myworkdayjobs.com",
+      "tenant": "oxy",
+      "site": "Corporate",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 50,
+      "fortune_rank": 162
+    },
+    {
+      "name": "Jones Lang LaSalle",
+      "host": "jll.wd1.myworkdayjobs.com",
+      "tenant": "jll",
+      "site": "jllcareers",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 2000,
+      "fortune_rank": 164
+    },
+    {
+      "name": "Live Nation Entertainment",
+      "host": "livenation.wd503.myworkdayjobs.com",
+      "tenant": "livenation",
+      "site": "LNExternalSite",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 1232,
+      "fortune_rank": 169
+    },
+    {
+      "name": "Stryker",
+      "host": "stryker.wd1.myworkdayjobs.com",
+      "tenant": "stryker",
+      "site": "StrykerCareers",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 1449,
+      "fortune_rank": 170
+    },
+    {
+      "name": "State Street",
+      "host": "statestreet.wd1.myworkdayjobs.com",
+      "tenant": "statestreet",
+      "site": "Global",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 1183,
+      "fortune_rank": 191
+    },
+    {
+      "name": "American Electric Power",
+      "host": "aep.wd1.myworkdayjobs.com",
+      "tenant": "aep",
+      "site": "AEPCareerSite",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 254,
+      "fortune_rank": 198
+    },
+    {
+      "name": "Becton Dickinson",
+      "host": "bdx.wd1.myworkdayjobs.com",
+      "tenant": "bdx",
+      "site": "EXTERNAL_CAREER_SITE_USA",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 556,
+      "fortune_rank": 200
+    },
+    {
+      "name": "BJ's Wholesale Club",
+      "host": "bjswholesaleclub.wd1.myworkdayjobs.com",
+      "tenant": "bjswholesaleclub",
+      "site": "BJsCareers",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 1368,
+      "fortune_rank": 202
+    },
+    {
+      "name": "General Mills",
+      "host": "genmills.wd1.myworkdayjobs.com",
+      "tenant": "genmills",
+      "site": "GMI_External_Careers",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 389,
+      "fortune_rank": 215
+    },
+    {
+      "name": "Ameriprise Financial",
+      "host": "ameriprise.wd5.myworkdayjobs.com",
+      "tenant": "ameriprise",
+      "site": "Ameriprise",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 222,
+      "fortune_rank": 218
+    },
+    {
+      "name": "Global Partners",
+      "host": "global.wd1.myworkdayjobs.com",
+      "tenant": "global",
+      "site": "globalpartnerscareers",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 1841,
+      "fortune_rank": 221
+    },
+    {
+      "name": "Corebridge Financial",
+      "host": "corebridgefinancial.wd1.myworkdayjobs.com",
+      "tenant": "corebridgefinancial",
+      "site": "CorebridgeFinancial",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 147,
+      "fortune_rank": 223
+    },
+    {
+      "name": "Loews",
+      "host": "loewscorp.wd1.myworkdayjobs.com",
+      "tenant": "loewscorp",
+      "site": "loewscorp",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 2,
+      "fortune_rank": 224
+    },
+    {
+      "name": "Goodyear Tire & Rubber",
+      "host": "goodyear.wd1.myworkdayjobs.com",
+      "tenant": "goodyear",
+      "site": "GoodyearCareers",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 91,
+      "fortune_rank": 226
+    },
+    {
+      "name": "Vistra",
+      "host": "vst.wd5.myworkdayjobs.com",
+      "tenant": "vst",
+      "site": "vistra_careers",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 156,
+      "fortune_rank": 234
+    },
+    {
+      "name": "PulteGroup",
+      "host": "pultegroup.wd1.myworkdayjobs.com",
+      "tenant": "pultegroup",
+      "site": "PGI",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 118,
+      "fortune_rank": 239
+    },
+    {
+      "name": "Dick's Sporting Goods",
+      "host": "dickssportinggoods.wd1.myworkdayjobs.com",
+      "tenant": "dickssportinggoods",
+      "site": "DSG",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 2000,
+      "fortune_rank": 241
+    },
+    {
+      "name": "IQVIA Holdings",
+      "host": "iqvia.wd1.myworkdayjobs.com",
+      "tenant": "iqvia",
+      "site": "IQVIA",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 1892,
+      "fortune_rank": 255
+    },
+    {
+      "name": "C.H. Robinson Worldwide",
+      "host": "chrobinson.wd5.myworkdayjobs.com",
+      "tenant": "chrobinson",
+      "site": "CHRobinson",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 147,
+      "fortune_rank": 258
+    },
+    {
+      "name": "United Rentals",
+      "host": "ur.wd1.myworkdayjobs.com",
+      "tenant": "ur",
+      "site": "URcareers",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 1223,
+      "fortune_rank": 260
+    },
+    {
+      "name": "Kohl's",
+      "host": "kohls.wd504.myworkdayjobs.com",
+      "tenant": "kohls",
+      "site": "kohlscareers",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 2000,
+      "fortune_rank": 269
+    },
+    {
+      "name": "S&P Global",
+      "host": "spgi.wd5.myworkdayjobs.com",
+      "tenant": "spgi",
+      "site": "SPGI_Careers",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 337,
+      "fortune_rank": 274
+    },
+    {
+      "name": "Ally Financial",
+      "host": "ally.wd1.myworkdayjobs.com",
+      "tenant": "ally",
+      "site": "Ally",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 73,
+      "fortune_rank": 275
+    },
+    {
+      "name": "Kenvue",
+      "host": "kenvue.wd5.myworkdayjobs.com",
+      "tenant": "kenvue",
+      "site": "kenvue",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 163,
+      "fortune_rank": 279
+    },
+    {
+      "name": "Kyndryl Holdings",
+      "host": "kyndryl.wd5.myworkdayjobs.com",
+      "tenant": "kyndryl",
+      "site": "KyndrylEarlyCareers",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 31,
+      "fortune_rank": 280
+    },
+    {
+      "name": "Expedia Group",
+      "host": "expedia.wd108.myworkdayjobs.com",
+      "tenant": "expedia",
+      "site": "search",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 126,
+      "fortune_rank": 284
+    },
+    {
+      "name": "Xcel Energy",
+      "host": "xcelenergy.wd1.myworkdayjobs.com",
+      "tenant": "xcelenergy",
+      "site": "External",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 133,
+      "fortune_rank": 286
+    },
+    {
+      "name": "Blackstone",
+      "host": "blackstone.wd1.myworkdayjobs.com",
+      "tenant": "blackstone",
+      "site": "Blackstone_Careers",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 132,
+      "fortune_rank": 289
+    },
+    {
+      "name": "Fidelity National Financial",
+      "host": "fntg.wd5.myworkdayjobs.com",
+      "tenant": "fntg",
+      "site": "FNF-Careers",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 48,
+      "fortune_rank": 290
+    },
+    {
+      "name": "Otis Worldwide",
+      "host": "otis.wd504.myworkdayjobs.com",
+      "tenant": "otis",
+      "site": "REC_Ext_Gateway",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 1342,
+      "fortune_rank": 291
+    },
+    {
+      "name": "Amentum Holdings",
+      "host": "pae.wd1.myworkdayjobs.com",
+      "tenant": "pae",
+      "site": "PAE_AntarcticSupportContract",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 23,
+      "fortune_rank": 292
+    },
+    {
+      "name": "Northern Trust",
+      "host": "ntrs.wd1.myworkdayjobs.com",
+      "tenant": "ntrs",
+      "site": "northerntrust",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 642,
+      "fortune_rank": 296
+    },
+    {
+      "name": "Viatris",
+      "host": "viatris.wd5.myworkdayjobs.com",
+      "tenant": "viatris",
+      "site": "External",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 339,
+      "fortune_rank": 297
+    },
+    {
+      "name": "LKQ",
+      "host": "lkqcorp.wd5.myworkdayjobs.com",
+      "tenant": "lkqcorp",
+      "site": "ExternalCareerSite-LKQ",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 605,
+      "fortune_rank": 303
+    },
+    {
+      "name": "M&T Bank",
+      "host": "mtb.wd5.myworkdayjobs.com",
+      "tenant": "mtb",
+      "site": "MTB",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 733,
+      "fortune_rank": 312
+    },
+    {
+      "name": "Unum Group",
+      "host": "unum.wd1.myworkdayjobs.com",
+      "tenant": "unum",
+      "site": "External",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 75,
+      "fortune_rank": 316
+    },
+    {
+      "name": "Fifth Third Bancorp",
+      "host": "fifththird.wd5.myworkdayjobs.com",
+      "tenant": "fifththird",
+      "site": "53careers",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 980,
+      "fortune_rank": 319
+    },
+    {
+      "name": "Alcoa",
+      "host": "alcoa.wd5.myworkdayjobs.com",
+      "tenant": "alcoa",
+      "site": "Careers",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 103,
+      "fortune_rank": 321
+    },
+    {
+      "name": "Assurant",
+      "host": "assurant.wd1.myworkdayjobs.com",
+      "tenant": "assurant",
+      "site": "Assurant_Careers",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 130,
+      "fortune_rank": 322
+    },
+    {
+      "name": "Ryder System",
+      "host": "ryder.wd5.myworkdayjobs.com",
+      "tenant": "ryder",
+      "site": "RyderCareers",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 422,
+      "fortune_rank": 323
+    },
+    {
+      "name": "Huntington Bancshares",
+      "host": "huntington.wd12.myworkdayjobs.com",
+      "tenant": "huntington",
+      "site": "HNBcareers",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 687,
+      "fortune_rank": 328
+    },
+    {
+      "name": "Crown Holdings",
+      "host": "crownholdings.wd501.myworkdayjobs.com",
+      "tenant": "crownholdings",
+      "site": "CrownHoldings",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 288,
+      "fortune_rank": 333
+    },
+    {
+      "name": "Mosaic",
+      "host": "mosaic.wd5.myworkdayjobs.com",
+      "tenant": "mosaic",
+      "site": "mosaic",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 89,
+      "fortune_rank": 343
+    },
+    {
+      "name": "Air Products & Chemicals",
+      "host": "airproducts.wd5.myworkdayjobs.com",
+      "tenant": "airproducts",
+      "site": "AP0001",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 398,
+      "fortune_rank": 345
+    },
+    {
+      "name": "J.B. Hunt Transport Services",
+      "host": "jbhunt.wd501.myworkdayjobs.com",
+      "tenant": "jbhunt",
+      "site": "Careers",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 448,
+      "fortune_rank": 348
+    },
+    {
+      "name": "Booz Allen Hamilton Holding",
+      "host": "bah.wd1.myworkdayjobs.com",
+      "tenant": "bah",
+      "site": "BAH_Jobs",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 2000,
+      "fortune_rank": 349
+    },
+    {
+      "name": "Williams",
+      "host": "williams.wd5.myworkdayjobs.com",
+      "tenant": "williams",
+      "site": "External",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 129,
+      "fortune_rank": 350
+    },
+    {
+      "name": "Baxter International",
+      "host": "baxter.wd1.myworkdayjobs.com",
+      "tenant": "baxter",
+      "site": "baxter",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 528,
+      "fortune_rank": 359
+    },
+    {
+      "name": "KeyCorp",
+      "host": "keybank.wd5.myworkdayjobs.com",
+      "tenant": "keybank",
+      "site": "External_Career_Site",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 567,
+      "fortune_rank": 363
+    },
+    {
+      "name": "Andersons",
+      "host": "andersonsinc.wd1.myworkdayjobs.com",
+      "tenant": "andersonsinc",
+      "site": "TheAndersonsCareers",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 87,
+      "fortune_rank": 372
+    },
+    {
+      "name": "International Flavors & Fragrances",
+      "host": "iff.wd5.myworkdayjobs.com",
+      "tenant": "iff",
+      "site": "IFF_Careers",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 343,
+      "fortune_rank": 375
+    },
+    {
+      "name": "Accendra Health",
+      "host": "accendra.wd504.myworkdayjobs.com",
+      "tenant": "accendra",
+      "site": "AccendraCareers",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 265,
+      "fortune_rank": 382
+    },
+    {
+      "name": "Campbell's",
+      "host": "campbellsoup.wd5.myworkdayjobs.com",
+      "tenant": "campbellsoup",
+      "site": "ExternalCareers_GlobalSite",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 315,
+      "fortune_rank": 388
+    },
+    {
+      "name": "Constellation Brands",
+      "host": "cbrands.wd5.myworkdayjobs.com",
+      "tenant": "cbrands",
+      "site": "CBI_External_Careers",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 99,
+      "fortune_rank": 391
+    },
+    {
+      "name": "Biogen",
+      "host": "biibhr.wd3.myworkdayjobs.com",
+      "tenant": "biibhr",
+      "site": "external",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 275,
+      "fortune_rank": 395
+    },
+    {
+      "name": "Concentrix",
+      "host": "cnx.wd1.myworkdayjobs.com",
+      "tenant": "cnx",
+      "site": "external_global",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 1487,
+      "fortune_rank": 397
+    },
+    {
+      "name": "VF",
+      "host": "vfc.wd5.myworkdayjobs.com",
+      "tenant": "vfc",
+      "site": "vfc_careers",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 1301,
+      "fortune_rank": 399
+    },
+    {
+      "name": "Workday",
+      "host": "workday.wd5.myworkdayjobs.com",
+      "tenant": "workday",
+      "site": "Workday",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 370,
+      "fortune_rank": 404
+    },
+    {
+      "name": "QVC Group",
+      "host": "qvc.wd5.myworkdayjobs.com",
+      "tenant": "qvc",
+      "site": "QRG",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 122,
+      "fortune_rank": 407
+    },
+    {
+      "name": "Zoetis",
+      "host": "zoetis.wd5.myworkdayjobs.com",
+      "tenant": "zoetis",
+      "site": "zoetis",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 151,
+      "fortune_rank": 408
+    },
+    {
+      "name": "Comfort Systems USA",
+      "host": "comfortsystemsusa.wd1.myworkdayjobs.com",
+      "tenant": "comfortsystemsusa",
+      "site": "Corpcareers",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 156,
+      "fortune_rank": 414
+    },
+    {
+      "name": "Xylem",
+      "host": "xylem.wd5.myworkdayjobs.com",
+      "tenant": "xylem",
+      "site": "xylem-careers",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 495,
+      "fortune_rank": 417
+    },
+    {
+      "name": "Ovintiv",
+      "host": "ovintiv.wd3.myworkdayjobs.com",
+      "tenant": "ovintiv",
+      "site": "ovintivcareers",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 1,
+      "fortune_rank": 421
+    },
+    {
+      "name": "Prologis",
+      "host": "prologis.wd5.myworkdayjobs.com",
+      "tenant": "prologis",
+      "site": "Prologis_External_Careers",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 113,
+      "fortune_rank": 425
+    },
+    {
+      "name": "J.M. Smucker",
+      "host": "smucker.wd5.myworkdayjobs.com",
+      "tenant": "smucker",
+      "site": "US_External_Careers",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 114,
+      "fortune_rank": 430
+    },
+    {
+      "name": "Ameren",
+      "host": "ameren.wd1.myworkdayjobs.com",
+      "tenant": "ameren",
+      "site": "External",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 95,
+      "fortune_rank": 439
+    },
+    {
+      "name": "Rockwell Automation",
+      "host": "rockwellautomation.wd1.myworkdayjobs.com",
+      "tenant": "rockwellautomation",
+      "site": "External_Rockwell_Automation",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 438,
+      "fortune_rank": 440
+    },
+    {
+      "name": "Voya Financial",
+      "host": "godirect.wd5.myworkdayjobs.com",
+      "tenant": "godirect",
+      "site": "voya_jobs",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 109,
+      "fortune_rank": 450
+    },
+    {
+      "name": "Taylor Morrison Home",
+      "host": "taylormorrison.wd1.myworkdayjobs.com",
+      "tenant": "taylormorrison",
+      "site": "TaylorMorrisonCareers",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 44,
+      "fortune_rank": 456
+    },
+    {
+      "name": "Dover",
+      "host": "dover.wd103.myworkdayjobs.com",
+      "tenant": "dover",
+      "site": "Dover",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 766,
+      "fortune_rank": 457
+    },
+    {
+      "name": "Sonoco Products",
+      "host": "sonoco.wd1.myworkdayjobs.com",
+      "tenant": "sonoco",
+      "site": "CorporateCareers",
+      "sources": [
+        "f500_detect"
+      ],
+      "status": "alive",
+      "job_count": 285,
+      "fortune_rank": 462
+    }
+  ],
+  "updated": "2026-11-07T18:49:01+00:00"
+}

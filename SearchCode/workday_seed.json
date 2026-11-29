@@ -1,0 +1,24 @@
+{
+ "resumeadapter": [
+  {"name":"NVIDIA","host":"nvidia.wd5.myworkdayjobs.com","tenant":"nvidia"},
+  {"name":"Salesforce","host":"salesforce.wd12.myworkdayjobs.com","tenant":"salesforce"},
+  {"name":"Adobe","host":"adobe.wd5.myworkdayjobs.com","tenant":"adobe"},
+  {"name":"Dell","host":"dell.wd1.myworkdayjobs.com","tenant":"dell"},
+  {"name":"Target","host":"target.wd5.myworkdayjobs.com","tenant":"target"},
+  {"name":"Mastercard","host":"mastercard.wd1.myworkdayjobs.com","tenant":"mastercard"},
+  {"name":"General Motors","host":"generalmotors.wd5.myworkdayjobs.com","tenant":"generalmotors"},
+  {"name":"Workday","host":"workday.wd5.myworkdayjobs.com","tenant":"workday"}
+ ],
+ "jobspipe": [
+  {"name":"Stripe","host":"stripe.wd1.myworkdayjobs.com","tenant":"stripe","site":"StripeCareers"},
+  {"name":"Disney"},{"name":"AT&T"},{"name":"Bank of America"},{"name":"Visa"},{"name":"Intuit"},{"name":"Netflix"},
+  {"name":"LinkedIn"},{"name":"Pinterest"},{"name":"T-Mobile US"},{"name":"Boeing"},{"name":"Goldman Sachs"},
+  {"name":"Caterpillar"},{"name":"General Electric"},{"name":"Liberty Mutual"},{"name":"Aon"},{"name":"Royal Caribbean"},
+  {"name":"Sonos"},{"name":"Lyft"},{"name":"Toyota"},{"name":"The New York Times"},{"name":"The Washington Post"},
+  {"name":"Schroders"},{"name":"Tesco"},{"name":"Siemens"},{"name":"McGraw-Hill"},{"name":"Wells Fargo"},{"name":"Adobe"},{"name":"Salesforce"},{"name":"Target"}
+ ],
+ "theirstack": [
+  {"name":"Montclair State University"},{"name":"Guidehouse"},{"name":"Walmart"},{"name":"Sierra Space"},{"name":"IBM"},
+  {"name":"Snap Inc."},{"name":"FTI Consulting"},{"name":"Lineage"},{"name":"ERPA"},{"name":"Cognizant"}
+ ]
+}

@@ -1,0 +1,65 @@
+node_modules/
+webapp/client/node_modules/
+webapp/api_cs/bin/
+webapp/api_cs/obj/
+launcher/bin/
+launcher/obj/
+SearchCode/.env
+__pycache__/
+*.pyc
+.env
+
+# Azure DevOps Configuration (contains PAT tokens)
+.azure-devops-config.json
+azure-devops-config.json
+*.pat.json
+azure-pipelines-secrets.json
+
+# Test scripts
+test-azure-devops.ps1
+test-*.ps1
+
+# Gmail tracker credentials / tokens (never commit — see SearchCode/GMAIL_SETUP.md)
+SearchCode/gmail_credentials.json
+SearchCode/gmail_token.json
+gmail_credentials.json
+gmail_token.json
+
+# Local jobs.db backups created before migrations
+SearchCode/jobs.db.bak_*
+
+# SQLite databases, backups, journals
+SearchCode/jobs.db
+SearchCode/jobs.db.*
+*.db-journal
+*.removed
+SearchCode/db_backups/
+SearchCode/backups/
+
+# Dated backup / proposal copies
+*.backup_*
+*.bak
+*.bak_*
+*.proposed_*
+
+# Logs
+*.log
+SearchCode/applied_log_*.txt
+SearchCode/db_maintenance_log.json
+
+# Build output binaries
+webapp/api_cs/Kuraiaepiai.Installer.exe
+*.exe
+
+# Scratch folders
+temp_push/
+tmp_q/
+
+# Credentials / secrets (never commit)
+repo-config.json
+token.json
+credentials.json
+client_secret*.json
+*.pem
+*.key
+*.pfx

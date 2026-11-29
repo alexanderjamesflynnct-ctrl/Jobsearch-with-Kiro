@@ -1,0 +1,174 @@
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.Data.Sqlite;
+using JobSearchAPI.Data;
+
+namespace JobSearchAPI.Controllers;
+
+/// <summary>
+/// Numbers behind the Analytics page: how many applications, when, where, how long each took and how
+/// they turned out. "Applied" means a card that has ever been moved to Applied (first time counts). Cards that were skipped,
+/// closed before applying, or failed to submit never count.
+/// Days are the user's local days (settings.timezone, default America/New_York).
+/// </summary>
+[ApiController]
+[Route("api/analytics")]
+[Tags("Analytics")]
+public class AnalyticsController : ControllerBase
+{
+    private readonly JobSearchDatabase _db;
+    public AnalyticsController(JobSearchDatabase db) { _db = db; }
+
+    private sealed class App
+    {
+        public int KanbanId; public string Company = ""; public string Title = ""; public string Url = "";
+        public string Source = ""; public string Track = ""; public string Status = ""; public string Outcome = "";
+        public string WorkType = ""; public string Resume = ""; public double? Score; public bool Reached;
+        public int Seconds; public DateTime AppliedUtc; public DateTime Local;
+    }
+
+    private static string WorkTypeOf(string? isRemote, string? location)
+    {
+        var r = (isRemote ?? "").ToLowerInvariant();
+        var l = (location ?? "").ToLowerInvariant();
+        if (r == "remote" || l.Contains("remote")) return "Remote";
+        if (r == "hybrid") return "Hybrid";
+        return "On-site / unspecified";
+    }
+
+    private static List<object> Count(IEnumerable<App> apps, Func<App, string> key, int top = 0)
+    {
+        var q = apps.GroupBy(key).Select(g => new { name = string.IsNullOrWhiteSpace(g.Key) ? "(none)" : g.Key, count = g.Count() })
+                    .OrderByDescending(x => x.count).ThenBy(x => x.name);
+        return (top > 0 ? q.Take(top) : q).Cast<object>().ToList();
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> Get([FromQuery] string? company = null, [FromQuery] string? track = null, [FromQuery] int days = 30)
+    {
+        using var conn = _db.CreateConnection();
+        await conn.OpenAsync();
+
+        using var tzCmd = conn.CreateCommand();
+        tzCmd.CommandText = "SELECT value FROM settings WHERE key = 'timezone'";
+        var tzId = (await tzCmd.ExecuteScalarAsync())?.ToString() ?? "America/New_York";
+        TimeZoneInfo tz;
+        try { tz = TimeZoneInfo.FindSystemTimeZoneById(tzId); } catch { tz = TimeZoneInfo.Utc; }
+
+        var all = new List<App>();
+        using (var cmd = conn.CreateCommand())
+        {
+            cmd.CommandText = @"
+                SELECT k.id, k.status, k.fail_type, k.track, k.match_score, k.resume_version,
+                       j.company, j.title, j.url, j.source, j.location, j.is_remote,
+                       COALESCE((SELECT MIN(changed_at) FROM kanban_history h WHERE h.kanban_id = k.id AND h.to_status = 'Applied'),
+                                (SELECT MIN(changed_at) FROM kanban_history h WHERE h.kanban_id = k.id AND h.to_status = 'Failed'),
+                                k.updated_at) AS applied_at,
+                       (SELECT COUNT(*) FROM kanban_history h WHERE h.kanban_id = k.id AND h.to_status IN ('Interviewed', 'Accepted Job')) AS reached,
+                       (SELECT COALESCE(SUM(duration_seconds), 0) FROM job_timers t WHERE t.kanban_id = k.id) AS secs
+                FROM kanban_jobs k
+                JOIN job_listings j ON j.id = k.job_listing_id
+                WHERE (EXISTS (SELECT 1 FROM kanban_history h WHERE h.kanban_id = k.id AND h.to_status = 'Applied'))   -- only cards that were really moved to Applied; skipped, closed and failed-to-submit cards never count
+                  AND (@track IS NULL OR k.track = @track)";
+            cmd.Parameters.AddWithValue("@track", string.IsNullOrWhiteSpace(track) ? DBNull.Value : track);
+            using var r = await cmd.ExecuteReaderAsync();
+            while (await r.ReadAsync())
+            {
+                string S(int i) => r.IsDBNull(i) ? "" : r.GetString(i);
+                if (r.IsDBNull(12)) continue;
+                var utc = DateTime.Parse(r.GetString(12), null, System.Globalization.DateTimeStyles.AssumeUniversal | System.Globalization.DateTimeStyles.AdjustToUniversal);
+                var status = S(1);
+                all.Add(new App
+                {
+                    KanbanId = r.GetInt32(0), Status = status, Track = S(3),
+                    Outcome = status == "Failed" ? (string.IsNullOrWhiteSpace(S(2)) ? "Failed" : S(2)) : status,
+                    Score = r.IsDBNull(4) ? null : r.GetDouble(4), Resume = S(5),
+                    Company = S(6).Trim(), Title = S(7), Url = S(8), Source = S(9),
+                    WorkType = WorkTypeOf(S(11), S(10)), Reached = r.GetInt32(13) > 0,
+                    Seconds = Convert.ToInt32(r.GetValue(14)), AppliedUtc = utc,
+                    Local = TimeZoneInfo.ConvertTimeFromUtc(utc, tz)
+                });
+            }
+        }
+
+        var today = TimeZoneInfo.ConvertTimeFromUtc(DateTime.UtcNow, tz).Date;
+
+        // The company drop-down: every company applied to, most applications first (not narrowed by the company filter).
+        var companyOptions = all.GroupBy(a => a.Company, StringComparer.OrdinalIgnoreCase)
+            .Select(g => new { company = g.First().Company, count = g.Count() })
+            .OrderByDescending(x => x.count).ThenBy(x => x.company, StringComparer.OrdinalIgnoreCase).ToList();
+
+        IEnumerable<App> scope = all;
+        if (!string.IsNullOrWhiteSpace(company))
+            scope = scope.Where(a => string.Equals(a.Company, company.Trim(), StringComparison.OrdinalIgnoreCase));
+        var overall = scope.ToList();                       // company-filtered, all dates
+        var apps = days > 0 ? overall.Where(a => a.Local.Date > today.AddDays(-days)).ToList() : overall;
+
+        int InDays(int n) => overall.Count(a => a.Local.Date > today.AddDays(-n));
+        var byDay = overall.GroupBy(a => a.Local.Date).ToDictionary(g => g.Key, g => g.Count());
+        var best = byDay.OrderByDescending(kv => kv.Value).ThenByDescending(kv => kv.Key).FirstOrDefault();
+        // Streak of consecutive days with at least one application, counting back from today (or yesterday).
+        var streak = 0; var d = byDay.ContainsKey(today) ? today : today.AddDays(-1);
+        while (byDay.ContainsKey(d)) { streak++; d = d.AddDays(-1); }
+
+        // Chart: one bar per day for the selected window, zero-filled. "All time" runs from the first application.
+        var firstDay = overall.Count == 0 ? today : overall.Min(a => a.Local.Date);
+        var span = days > 0 ? days : Math.Max(1, (today - firstDay).Days + 1);
+        span = Math.Min(span, 730);
+        var perDay = Enumerable.Range(0, span).Select(i => today.AddDays(-(span - 1 - i)))
+            .Select(dt => new { date = dt.ToString("yyyy-MM-dd"), count = byDay.TryGetValue(dt, out var c) ? c : 0 }).ToList();
+
+        var timed = apps.Where(a => a.Seconds > 0).Select(a => a.Seconds).OrderBy(s => s).ToList();
+        double? median = timed.Count == 0 ? null : (timed.Count % 2 == 1 ? timed[timed.Count / 2] : (timed[timed.Count / 2 - 1] + timed[timed.Count / 2]) / 2.0);
+
+        string Band(App a) => a.Score is null ? "No score" : a.Score >= 80 ? "80+" : a.Score >= 65 ? "65-79" : a.Score >= 50 ? "50-64" : "Under 50";
+        var bands = new[] { "80+", "65-79", "50-64", "Under 50", "No score" };
+        var scoreBands = bands.Select(b => new
+        {
+            band = b, count = apps.Count(a => Band(a) == b), reached = apps.Count(a => Band(a) == b && a.Reached)
+        }).Where(x => x.count > 0).ToList();
+
+        var weekdays = new[] { "Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun" };
+        var byWeekday = weekdays.Select((n, i) => new { name = n, count = apps.Count(a => ((int)a.Local.DayOfWeek + 6) % 7 == i) }).ToList();
+
+        var list = apps.OrderByDescending(a => a.AppliedUtc).Take(500).Select(a => new
+        {
+            kanban_id = a.KanbanId, applied_at = a.Local.ToString("yyyy-MM-dd HH:mm"), company = a.Company, title = a.Title,
+            source = a.Source, outcome = a.Outcome, score = a.Score, url = a.Url, seconds = a.Seconds
+        }).ToList();
+
+        return Ok(new
+        {
+            timezone = tz.Id,
+            companies = companyOptions,
+            summary = new
+            {
+                total = overall.Count,
+                in_window = apps.Count,
+                today = InDays(1), last7 = InDays(7), last30 = InDays(30),
+                active_days = byDay.Count,
+                avg_per_active_day = byDay.Count == 0 ? 0 : Math.Round(overall.Count / (double)byDay.Count, 1),
+                best_day = best.Value == 0 ? null : new { date = best.Key.ToString("yyyy-MM-dd"), count = best.Value },
+                streak,
+                reached_interview = apps.Count(a => a.Reached),
+                distinct_companies = apps.Select(a => a.Company.ToLowerInvariant()).Distinct().Count()
+            },
+            time = new
+            {
+                timed_count = timed.Count,
+                avg_seconds = timed.Count == 0 ? (double?)null : Math.Round(timed.Average(), 0),
+                median_seconds = median,
+                total_seconds = timed.Sum()
+            },
+            per_day = perDay,
+            by_weekday = byWeekday,
+            by_source = Count(apps, a => a.Source),
+            by_track = Count(apps, a => a.Track),
+            by_work_type = Count(apps, a => a.WorkType),
+            by_resume = Count(apps, a => a.Resume),
+            by_outcome = Count(apps, a => a.Outcome),
+            by_score_band = scoreBands,
+            top_companies = Count(apps, a => a.Company, 10),
+            applications = list
+        });
+    }
+}
