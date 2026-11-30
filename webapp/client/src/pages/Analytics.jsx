@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import WeeklyDrilldown from "../components/WeeklyDrilldown";
 
 const API = "http://localhost:5300/api/analytics";
 
@@ -23,9 +24,9 @@ const fmtDur = (sec) => {
   return m >= 60 ? `${Math.floor(m / 60)}h ${m % 60}m` : `${m}:${String(s).padStart(2, "0")}`;
 };
 
-function Stat({ value, label }) {
+function Stat({ value, label, title, onClick }) {
   return (
-    <div style={S.card}>
+    <div style={{ ...S.card, cursor: onClick ? "pointer" : undefined }} title={title} onClick={onClick}>
       <div style={S.cardVal}>{value}</div>
       <div style={S.cardLabel}>{label}</div>
     </div>
@@ -120,6 +121,7 @@ export default function Analytics({ track }) {
   const [data, setData] = useState(null);
   const [error, setError] = useState("");
   const [company, setCompany] = useState("");
+  const [showWeeks, setShowWeeks] = useState(false);
   const [days, setDays] = useState(() => {
     try { return Number(localStorage.getItem("analyticsDays")) || 30; } catch { return 30; }
   });
@@ -175,9 +177,20 @@ export default function Analytics({ track }) {
         <Stat value={sm.avg_per_active_day} label="Avg per active day" />
         <Stat value={sm.best_day ? `${sm.best_day.count}` : "—"} label={sm.best_day ? `Best day (${sm.best_day.date})` : "Best day"} />
         <Stat value={`${sm.streak} day${sm.streak === 1 ? "" : "s"}`} label="Current streak" />
+        {data.weekly && (
+          <>
+            <Stat value={data.weekly.current.count}
+                  label={`This week (${data.weekly.current.label.split(" ")[0]})`}
+                  title="Click to see every week" onClick={() => setShowWeeks(true)} />
+            <Stat value={data.weekly.avg_per_week} label="Avg per week"
+                  title="completed weeks, incl. zero weeks" />
+          </>
+        )}
         <Stat value={sm.distinct_companies} label={`Companies (${windowLabel})`} />
         <Stat value={sm.in_window ? `${((sm.in_window * 5) / 60).toFixed(1)} h` : "—"} label="Total time applying (5 min each)" />
       </div>
+
+      {showWeeks && data.weekly && <WeeklyDrilldown weekly={data.weekly} onClose={() => setShowWeeks(false)} />}
 
       <div style={{ marginBottom: 16 }}><DayChart data={data.per_day} /></div>
 

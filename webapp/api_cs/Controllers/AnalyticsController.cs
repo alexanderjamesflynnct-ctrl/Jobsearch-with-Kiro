@@ -42,6 +42,38 @@ public class AnalyticsController : ControllerBase
         return (top > 0 ? q.Take(top) : q).Cast<object>().ToList();
     }
 
+    /// <summary>
+    /// Applications per ISO 8601 week (Mon-Sun), all-time. Uses the same applied set and local dates as the rest of the page.
+    /// avg_per_week = applications in completed weeks / completed weeks (first application's week up to, not including, the current week; zero weeks included).
+    /// </summary>
+    private static object BuildWeekly(IReadOnlyCollection<App> overall, DateTime today)
+    {
+        static DateTime MondayOf(DateTime d) => d.Date.AddDays(-(((int)d.DayOfWeek + 6) % 7));
+        static string LabelOf(DateTime monday) =>
+            $"{System.Globalization.ISOWeek.GetYear(monday)}-W{System.Globalization.ISOWeek.GetWeekOfYear(monday):00} ({monday.ToString("MMM d", System.Globalization.CultureInfo.InvariantCulture)})";
+        static object Row(DateTime monday, int count) => new { label = LabelOf(monday), week_start = monday.ToString("yyyy-MM-dd"), count };
+
+        var thisMonday = MondayOf(today);
+        var byWeek = overall.GroupBy(a => MondayOf(a.Local)).ToDictionary(g => g.Key, g => g.Count());
+        var firstMonday = overall.Count == 0 ? thisMonday : overall.Min(a => MondayOf(a.Local));
+        if (firstMonday > thisMonday) firstMonday = thisMonday;
+
+        var weeks = new List<object>();
+        var completedTotal = 0; var completedWeeks = 0;
+        for (var m = thisMonday; m >= firstMonday; m = m.AddDays(-7))
+        {
+            var c = byWeek.TryGetValue(m, out var v) ? v : 0;
+            weeks.Add(Row(m, c));
+            if (m < thisMonday) { completedTotal += c; completedWeeks++; }
+        }
+        return new
+        {
+            current = Row(thisMonday, byWeek.TryGetValue(thisMonday, out var cur) ? cur : 0),
+            weeks,
+            avg_per_week = completedWeeks == 0 ? 0 : Math.Round(completedTotal / (double)completedWeeks, 1, MidpointRounding.AwayFromZero)
+        };
+    }
+
     [HttpGet]
     public async Task<IActionResult> Get([FromQuery] string? company = null, [FromQuery] string? track = null, [FromQuery] int days = 30)
     {
@@ -160,6 +192,7 @@ public class AnalyticsController : ControllerBase
                 total_seconds = timed.Sum()
             },
             per_day = perDay,
+            weekly = BuildWeekly(overall, today),
             by_weekday = byWeekday,
             by_source = Count(apps, a => a.Source),
             by_track = Count(apps, a => a.Track),
