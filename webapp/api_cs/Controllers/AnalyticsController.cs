@@ -43,6 +43,42 @@ public class AnalyticsController : ControllerBase
     }
 
     /// <summary>
+    /// Reporting day for an application's local date: Saturday and Sunday applications count on the preceding Friday.
+    /// </summary>
+    private static DateTime ReportDay(DateTime local)
+    {
+        var d = local.Date;
+        return d.DayOfWeek == DayOfWeek.Saturday ? d.AddDays(-1) : d.DayOfWeek == DayOfWeek.Sunday ? d.AddDays(-2) : d;
+    }
+
+    /// <summary>The weekday before a weekday (Monday -> previous Friday).</summary>
+    private static DateTime PrevWeekday(DateTime weekday) => weekday.AddDays(weekday.DayOfWeek == DayOfWeek.Monday ? -3 : -1);
+
+    /// <summary>
+    /// Weekday streaks over folded report days. Current: anchored on today's report day if it has an application,
+    /// otherwise on the previous weekday. Longest: longest run all-time; ties go to the most recent run.
+    /// </summary>
+    private static (int current, int longest, DateTime? longestStart, DateTime? longestEnd) BuildStreaks(IEnumerable<DateTime> foldedDays, DateTime today)
+    {
+        var set = new HashSet<DateTime>(foldedDays);
+        var anchor = ReportDay(today);
+        var cur = set.Contains(anchor) ? anchor : PrevWeekday(anchor);
+        var current = 0;
+        while (set.Contains(cur)) { current++; cur = PrevWeekday(cur); }
+
+        var longest = 0; DateTime? lStart = null, lEnd = null;
+        DateTime? runStart = null; DateTime prev = default; var len = 0;
+        foreach (var day in set.OrderBy(x => x))
+        {
+            if (runStart != null && PrevWeekday(day) == prev) len++;
+            else { runStart = day; len = 1; }
+            prev = day;
+            if (len >= longest) { longest = len; lStart = runStart; lEnd = day; }
+        }
+        return (current, longest, lStart, lEnd);
+    }
+
+    /// <summary>
     /// Applications per ISO 8601 week (Mon-Sun), all-time. Uses the same applied set and local dates as the rest of the page.
     /// avg_per_week = applications in completed weeks / completed weeks (first application's week up to, not including, the current week; zero weeks included).
     /// </summary>
@@ -138,9 +174,8 @@ public class AnalyticsController : ControllerBase
         int InDays(int n) => overall.Count(a => a.Local.Date > today.AddDays(-n));
         var byDay = overall.GroupBy(a => a.Local.Date).ToDictionary(g => g.Key, g => g.Count());
         var best = byDay.OrderByDescending(kv => kv.Value).ThenByDescending(kv => kv.Key).FirstOrDefault();
-        // Streak of consecutive days with at least one application, counting back from today (or yesterday).
-        var streak = 0; var d = byDay.ContainsKey(today) ? today : today.AddDays(-1);
-        while (byDay.ContainsKey(d)) { streak++; d = d.AddDays(-1); }
+        // Streaks: weekdays only, weekend applications folded to Friday.
+        var (streak, longestDays, longestStart, longestEnd) = BuildStreaks(overall.Select(a => ReportDay(a.Local)), today);
 
         // Chart: one bar per day for the selected window, zero-filled. "All time" runs from the first application.
         var firstDay = overall.Count == 0 ? today : overall.Min(a => a.Local.Date);
@@ -181,6 +216,7 @@ public class AnalyticsController : ControllerBase
                 avg_per_active_day = byDay.Count == 0 ? 0 : Math.Round(overall.Count / (double)byDay.Count, 1),
                 best_day = best.Value == 0 ? null : new { date = best.Key.ToString("yyyy-MM-dd"), count = best.Value },
                 streak,
+                longest_streak = longestDays == 0 ? null : new { days = longestDays, start = longestStart!.Value.ToString("yyyy-MM-dd"), end = longestEnd!.Value.ToString("yyyy-MM-dd") },
                 reached_interview = apps.Count(a => a.Reached),
                 distinct_companies = apps.Select(a => a.Company.ToLowerInvariant()).Distinct().Count()
             },

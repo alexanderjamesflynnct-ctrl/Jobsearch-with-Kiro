@@ -59,6 +59,14 @@ const parseDay = (iso) => { const [y, m, d] = iso.split("-").map(Number); return
 const shortDay = (iso) => { const p = parseDay(iso); return `${MONTHS[p.m - 1]} ${p.d}`; };
 const longDay = (iso) => { const p = parseDay(iso); return `${WEEKDAYS[p.dow]}, ${MONTHS[p.m - 1]} ${p.d}, ${p.y}`; };
 
+const STREAK_TIP = "Mon-Fri; weekend applications count on Friday";
+const streakRange = (s) => {
+  const a = parseDay(s.start), b = parseDay(s.end);
+  const f = (p, year) => `${MONTHS[p.m - 1]} ${p.d}${year ? `, ${p.y}` : ""}`;
+  const withYear = a.y !== b.y;
+  return `${f(a, withYear)} - ${f(b, withYear)}`;
+};
+
 function DayChart({ data }) {
   const [hover, setHover] = useState(null);
   const max = Math.max(1, ...data.map((d) => d.count));
@@ -176,7 +184,9 @@ export default function Analytics({ track }) {
         <Stat value={sm.total} label="All time" />
         <Stat value={sm.avg_per_active_day} label="Avg per active day" />
         <Stat value={sm.best_day ? `${sm.best_day.count}` : "—"} label={sm.best_day ? `Best day (${sm.best_day.date})` : "Best day"} />
-        <Stat value={`${sm.streak} day${sm.streak === 1 ? "" : "s"}`} label="Current streak" />
+        <Stat value={`${sm.streak} weekday${sm.streak === 1 ? "" : "s"}`} label="Current streak" title={STREAK_TIP} />
+        <Stat value={sm.longest_streak ? `${sm.longest_streak.days} weekday${sm.longest_streak.days === 1 ? "" : "s"}` : "0 weekdays"}
+              label={sm.longest_streak ? `Longest streak (${streakRange(sm.longest_streak)})` : "Longest streak"} title={STREAK_TIP} />
         {data.weekly && (
           <>
             <Stat value={data.weekly.current.count}
