@@ -13,6 +13,7 @@ const LANES = [
   "Interviewed",
   "Accepted Job",
   "Failed",
+  "Skipped",
 ];
 
 const LANE_COLORS = {
@@ -22,6 +23,7 @@ const LANE_COLORS = {
   Interviewed: "#0288d1",
   "Accepted Job": "#2e7d32",
   Failed: "#c62828",
+  Skipped: "#757575",
 };
 
 const FAIL_TYPES = [

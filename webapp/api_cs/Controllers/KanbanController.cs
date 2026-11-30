@@ -84,6 +84,10 @@ public class KanbanController : ControllerBase
         getCmd.Parameters.AddWithValue("@id", id);
         var fromStatus = (await getCmd.ExecuteScalarAsync())?.ToString();
 
+        // Skipped must never overlap Applied (see SkippedGuard).
+        if (status == "Skipped" && await SkippedGuard.BlocksAsync(conn, id))
+            return Conflict(new { error = "This card was applied to (or is in progress), so it cannot be Skipped." });
+
         // 2. Update the record
         using var cmd = conn.CreateCommand();
         cmd.CommandText = "UPDATE kanban_jobs SET status = @s, updated_at = @at WHERE id = @id";

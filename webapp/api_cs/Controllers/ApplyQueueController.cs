@@ -256,14 +256,17 @@ public class ApplyQueueController : ControllerBase
     }
 
     /// <summary>
-    /// Skips a queued opening (moves it to Failed as "Rejected By Me").
+    /// Skips a queued opening: moves it to the Skipped status (not Failed, not counted as applied).
+    /// Refused with 409 for any card that was applied to or is in progress.
     /// </summary>
     [HttpPost("{id:int}/skip")]
     public async Task<IActionResult> Skip(int id)
     {
         using var conn = _db.CreateConnection();
         await conn.OpenAsync();
-        return await MoveAsync(conn, id, "Failed", "Rejected By Me") ? Ok(new { message = "Skipped" }) : NotFound();
+        if (await SkippedGuard.BlocksAsync(conn, id))
+            return Conflict(new { error = "This card was applied to (or is in progress), so it cannot be Skipped." });
+        return await MoveAsync(conn, id, "Skipped", null) ? Ok(new { message = "Skipped" }) : NotFound();
     }
 
     /// <summary>

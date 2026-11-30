@@ -238,3 +238,13 @@ INSERT OR IGNORE INTO tracks (name, description, sort_order) VALUES
  ('Security', 'Security officer roles; anything overlapping Security and Drone goes here', 2),
  ('General',  'Non-security, non-IT jobs (e.g. retail)', 3),
  ('Drone',    'Drone-only roles with no security overlap', 4);
+
+-- Skipped can never overlap Applied: a card that is, or ever was, applied to cannot be Skipped.
+CREATE TRIGGER IF NOT EXISTS trg_kanban_skipped_never_applied
+BEFORE UPDATE OF status ON kanban_jobs
+WHEN NEW.status = 'Skipped'
+ AND (OLD.status IN ('Applied', 'Interviewed', 'Accepted Job')
+      OR EXISTS (SELECT 1 FROM kanban_history h WHERE h.kanban_id = NEW.id AND h.to_status = 'Applied'))
+BEGIN
+    SELECT RAISE(ABORT, 'A card that was applied to cannot be Skipped');
+END;

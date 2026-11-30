@@ -351,6 +351,16 @@ public class JobSearchDatabase
             LEFT JOIN kanban_jobs k   ON k.job_listing_id = j.id
             LEFT JOIN outreach o      ON o.contact_id = c.id
             ORDER BY j.company, c.full_name, o.created_at;
+
+            -- 17. Skipped can never overlap Applied
+            CREATE TRIGGER IF NOT EXISTS trg_kanban_skipped_never_applied
+            BEFORE UPDATE OF status ON kanban_jobs
+            WHEN NEW.status = 'Skipped'
+             AND (OLD.status IN ('Applied', 'Interviewed', 'Accepted Job')
+                  OR EXISTS (SELECT 1 FROM kanban_history h WHERE h.kanban_id = NEW.id AND h.to_status = 'Applied'))
+            BEGIN
+                SELECT RAISE(ABORT, 'A card that was applied to cannot be Skipped');
+            END;
         ";
 
         cmd.ExecuteNonQuery();
