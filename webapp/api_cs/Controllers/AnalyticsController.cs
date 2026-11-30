@@ -173,7 +173,17 @@ public class AnalyticsController : ControllerBase
 
         int InDays(int n) => overall.Count(a => a.Local.Date > today.AddDays(-n));
         var byDay = overall.GroupBy(a => a.Local.Date).ToDictionary(g => g.Key, g => g.Count());
-        var best = byDay.OrderByDescending(kv => kv.Value).ThenByDescending(kv => kv.Key).FirstOrDefault();
+        // Best days: all-time totals per folded report day (Sat/Sun count on Friday); ties go to the most recent date.
+        var foldedDays = overall.GroupBy(a => ReportDay(a.Local))
+            .Select(g => new { date = g.Key, count = g.Count(), weekend = g.Count(a => a.Local.Date != g.Key) })
+            .OrderByDescending(x => x.count).ThenByDescending(x => x.date).ToList();
+        var topDays = foldedDays.Take(10).Select((x, i) => new
+        {
+            rank = i + 1, date = x.date.ToString("yyyy-MM-dd"),
+            weekday = x.date.ToString("ddd", System.Globalization.CultureInfo.InvariantCulture),
+            count = x.count, weekend_count = x.weekend
+        }).ToList();
+        var best = foldedDays.FirstOrDefault();
         // Streaks: weekdays only, weekend applications folded to Friday.
         var (streak, longestDays, longestStart, longestEnd) = BuildStreaks(overall.Select(a => ReportDay(a.Local)), today);
 
@@ -214,7 +224,8 @@ public class AnalyticsController : ControllerBase
                 today = InDays(1), last7 = InDays(7), last30 = InDays(30),
                 active_days = byDay.Count,
                 avg_per_active_day = byDay.Count == 0 ? 0 : Math.Round(overall.Count / (double)byDay.Count, 1),
-                best_day = best.Value == 0 ? null : new { date = best.Key.ToString("yyyy-MM-dd"), count = best.Value },
+                best_day = best == null ? null : new { date = best.date.ToString("yyyy-MM-dd"), count = best.count, weekend_count = best.weekend },
+                top_days = topDays,
                 streak,
                 longest_streak = longestDays == 0 ? null : new { days = longestDays, start = longestStart!.Value.ToString("yyyy-MM-dd"), end = longestEnd!.Value.ToString("yyyy-MM-dd") },
                 reached_interview = apps.Count(a => a.Reached),

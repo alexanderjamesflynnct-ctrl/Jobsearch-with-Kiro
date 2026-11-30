@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import WeeklyDrilldown from "../components/WeeklyDrilldown";
+import TopDaysDrilldown from "../components/TopDaysDrilldown";
 
 const API = "http://localhost:5300/api/analytics";
 
@@ -130,6 +131,7 @@ export default function Analytics({ track }) {
   const [error, setError] = useState("");
   const [company, setCompany] = useState("");
   const [showWeeks, setShowWeeks] = useState(false);
+  const [showTopDays, setShowTopDays] = useState(false);
   const [days, setDays] = useState(() => {
     try { return Number(localStorage.getItem("analyticsDays")) || 30; } catch { return 30; }
   });
@@ -183,7 +185,10 @@ export default function Analytics({ track }) {
         <Stat value={sm.last30} label="Last 30 days" />
         <Stat value={sm.total} label="All time" />
         <Stat value={sm.avg_per_active_day} label="Avg per active day" />
-        <Stat value={sm.best_day ? `${sm.best_day.count}` : "—"} label={sm.best_day ? `Best day (${sm.best_day.date})` : "Best day"} />
+        <Stat value={sm.best_day ? `${sm.best_day.count}` : "—"}
+              label={sm.best_day ? `Best day (${(sm.top_days?.[0]?.weekday ?? WEEKDAYS[parseDay(sm.best_day.date).dow])} ${sm.best_day.date})` : "Best day"}
+              title="weekend applications count on Friday. Click to see the top 10 days"
+              onClick={() => setShowTopDays(true)} />
         <Stat value={`${sm.streak} weekday${sm.streak === 1 ? "" : "s"}`} label="Current streak" title={STREAK_TIP} />
         <Stat value={sm.longest_streak ? `${sm.longest_streak.days} weekday${sm.longest_streak.days === 1 ? "" : "s"}` : "0 weekdays"}
               label={sm.longest_streak ? `Longest streak (${streakRange(sm.longest_streak)})` : "Longest streak"} title={STREAK_TIP} />
@@ -201,6 +206,7 @@ export default function Analytics({ track }) {
       </div>
 
       {showWeeks && data.weekly && <WeeklyDrilldown weekly={data.weekly} onClose={() => setShowWeeks(false)} />}
+      {showTopDays && <TopDaysDrilldown days={data.summary.top_days || []} onClose={() => setShowTopDays(false)} />}
 
       <div style={{ marginBottom: 16 }}><DayChart data={data.per_day} /></div>
 
