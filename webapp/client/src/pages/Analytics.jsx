@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import WeeklyDrilldown from "../components/WeeklyDrilldown";
 import TopDaysDrilldown from "../components/TopDaysDrilldown";
+import { mondayTickIndices } from "../utils/chartTicks";
 
 const API = "http://localhost:5300/api/analytics";
 
@@ -77,10 +78,8 @@ function DayChart({ data }) {
   const plotW = W - L - R, plotH = H - T - B;
   const bw = plotW / Math.max(1, data.length);
   const y = (v) => T + plotH - (v / top) * plotH;
-  const ticks = [];
-  const n = data.length;
-  const want = Math.min(n, 7);
-  for (let k = 0; k < want; k++) ticks.push(want === 1 ? 0 : Math.round((k * (n - 1)) / (want - 1)));
+  // Weekday bars only; every x label is a Monday (see utils/chartTicks.js).
+  const ticks = mondayTickIndices(data.map((d) => d.date), plotW);
   const grid = top <= 4 ? Array.from({ length: top + 1 }, (_, i) => i) : [0, top / 2, top];
   const h = hover != null ? data[hover] : null;
   const total = data.reduce((a, d) => a + d.count, 0);
@@ -103,7 +102,7 @@ function DayChart({ data }) {
           <g key={i}>
             <line x1={L + i * bw + bw / 2} x2={L + i * bw + bw / 2} y1={T + plotH} y2={T + plotH + 4} stroke="#999" />
             <text x={L + i * bw + bw / 2} y={H - 6} fontSize="9.5" fill="#555"
-                  textAnchor={i === 0 ? "start" : i === n - 1 ? "end" : "middle"}>{shortDay(data[i].date)}</text>
+                  textAnchor={L + i * bw + bw / 2 - 16 < 0 ? "start" : L + i * bw + bw / 2 + 16 > W ? "end" : "middle"}>{shortDay(data[i].date)}</text>
           </g>
         ))}
         {/* full-height hit areas so thin or empty days can still be hovered */}
@@ -119,7 +118,7 @@ function DayChart({ data }) {
           background: "#222", color: "#fff", borderRadius: 6, padding: "5px 9px", fontSize: 12, boxShadow: "0 2px 6px rgba(0,0,0,.25)",
         }}>
           <div style={{ fontWeight: 600 }}>{longDay(h.date)}</div>
-          <div>{h.count} application{h.count === 1 ? "" : "s"}</div>
+          <div>{h.count} application{h.count === 1 ? "" : "s"}{h.weekend_count > 0 ? ` (incl. ${h.weekend_count} from weekend)` : ""}</div>
         </div>
       )}
     </div>

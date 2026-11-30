@@ -187,12 +187,22 @@ public class AnalyticsController : ControllerBase
         // Streaks: weekdays only, weekend applications folded to Friday.
         var (streak, longestDays, longestStart, longestEnd) = BuildStreaks(overall.Select(a => ReportDay(a.Local)), today);
 
-        // Chart: one bar per day for the selected window, zero-filled. "All time" runs from the first application.
-        var firstDay = overall.Count == 0 ? today : overall.Min(a => a.Local.Date);
-        var span = days > 0 ? days : Math.Max(1, (today - firstDay).Days + 1);
-        span = Math.Min(span, 730);
-        var perDay = Enumerable.Range(0, span).Select(i => today.AddDays(-(span - 1 - i)))
-            .Select(dt => new { date = dt.ToString("yyyy-MM-dd"), count = byDay.TryGetValue(dt, out var c) ? c : 0 }).ToList();
+        // Chart: one bar per weekday (Mon-Fri, zero-filled) of folded report days; Saturday/Sunday applications count on the
+        // preceding Friday (ReportDay). Window definition: the chart covers report days from the window start (today - (days-1);
+        // "all time" = the first report day, capped at 730 days back) through today's report day. A weekend application whose
+        // Friday falls before the window start is outside the window, so the chart total can differ from summary.in_window
+        // (which counts raw local dates) by exactly those applications.
+        var reportToday = ReportDay(today);
+        var windowStart = days > 0 ? today.AddDays(-(days - 1)) : (foldedDays.Count == 0 ? reportToday : foldedDays.Min(x => x.date));
+        if (windowStart < today.AddDays(-729)) windowStart = today.AddDays(-729);
+        var foldedByDay = foldedDays.ToDictionary(x => x.date);
+        var perDay = new List<object>();
+        for (var dt = windowStart; dt <= reportToday; dt = dt.AddDays(1))
+        {
+            if (dt.DayOfWeek == DayOfWeek.Saturday || dt.DayOfWeek == DayOfWeek.Sunday) continue;
+            foldedByDay.TryGetValue(dt, out var f);
+            perDay.Add(new { date = dt.ToString("yyyy-MM-dd"), count = f?.count ?? 0, weekend_count = f?.weekend ?? 0 });
+        }
 
         var timed = apps.Where(a => a.Seconds > 0).Select(a => a.Seconds).OrderBy(s => s).ToList();
         double? median = timed.Count == 0 ? null : (timed.Count % 2 == 1 ? timed[timed.Count / 2] : (timed[timed.Count / 2 - 1] + timed[timed.Count / 2]) / 2.0);
